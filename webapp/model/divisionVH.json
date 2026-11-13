@@ -1,0 +1,6 @@
+{
+  "cols": [
+    { "label": "Division", "template": "Key" },
+    { "label": "Description", "template": "Text" }
+  ]
+}

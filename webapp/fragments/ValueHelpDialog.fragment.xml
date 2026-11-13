@@ -1,0 +1,32 @@
+<core:FragmentDefinition
+    xmlns="sap.ui.comp.valuehelpdialog"
+    xmlns:m="sap.m"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core">
+
+    <ValueHelpDialog
+        id="idValueHelpDialog"
+        title=""
+        supportMultiselect="false"
+        supportRanges="false"
+        key=""
+        descriptionKey=""
+        ok="onValueHelpOkPress"
+        cancel="onValueHelpCancelPress"
+        afterClose="onValueHelpAfterClose"
+        contentWidth="auto"
+		contentHeight="auto"
+        verticalScrolling="true"
+		horizontalScrolling="true"
+       >
+
+        <filterBar>
+            <fb:FilterBar id="idFbVh"
+                advancedMode="true"
+                search="onFilterBarSearch"
+                isRunningInValueHelpDialog="true"/>
+        </filterBar>
+
+    </ValueHelpDialog>
+
+</core:FragmentDefinition>

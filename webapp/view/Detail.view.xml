@@ -1,0 +1,180 @@
+<mvc:View
+    controllerName="com.nhpc.zhrcomadmrpts1.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        id="idPageDetail"
+        showHeader="false">
+
+        <content>
+            <uxap:ObjectPageLayout
+                id="ObjectPageLayout"
+                upperCaseAnchorBar="false">
+
+                <!-- HEADER -->
+                <uxap:headerTitle>
+                    <uxap:ObjectPageDynamicHeaderTitle id="idObjHdTitle">
+
+                        <!-- Expanded Header -->
+                        <uxap:expandedHeading>
+                            <HBox id="idHboxExpHdng"
+                                fitContainer="true"
+                                alignItems="Center">
+
+                                <Avatar id="idExpHdngAvatat"
+                                    src="sap-icon://document-text"
+                                    class="sapUiTinyMarginEnd"
+                                    displaySize="S"
+                                    displayShape="Square" />
+
+                                <VBox class="sapUiTinyMarginBegin" id="idVBoxExp">
+                                    <!-- Display Mode -->
+                                    <Title id="idObjTitleExp"
+                                        text="{i18n>ObjectPageTitle} - {viewModel>/Header/ReportId}"
+                                        wrapping="true" />
+
+                                    <ObjectStatus id="idObjStatusExp"
+                                        title="{i18n>HeaderStatusText}"
+                                        text="{
+                                            path:'viewModel>/Header/Status',
+                                            formatter:'.formatter.formatStatusText'
+                                        }"
+                                        class="sapMObjectStatusMedium statusBoldText"
+                                        state="{
+                                            path:'viewModel>/Header/Status',
+                                            formatter:'.formatter.formatStatusState'
+                                        }" />
+
+                                </VBox>
+                            </HBox>
+                        </uxap:expandedHeading>
+
+                        <!-- Snapped Header -->
+                        <uxap:snappedHeading>
+                            <HBox id="idHboxSnpHdng"
+                                fitContainer="true"
+                                alignItems="Center">
+
+                                <Avatar id="idAvatarSnpHdng"
+                                    src="sap-icon://document-text"
+                                    class="sapUiTinyMarginEnd"
+                                    displayShape="Square" />
+
+                                <VBox class="sapUiTinyMarginBegin" id="idVBoxSnpHdng" >
+
+                                    <!-- Display Mode -->
+                                    <Title id="idHdrTitleSnpHdng"
+                                        text="{i18n>ObjectPageTitle} - {viewModel>/Header/ReportId}"
+                                        wrapping="true" />
+
+                                    <ObjectStatus id="idStatusSnpHdng"
+                                        title="{i18n>HeaderStatusText}"
+                                        text="{
+                                            path:'viewModel>/Header/Status',
+                                            formatter:'.formatter.formatStatusText'
+                                        }"
+                                        class="sapMObjectStatusMedium statusBoldText"
+                                        state="{
+                                            path:'viewModel>/Header/Status',
+                                            formatter:'.formatter.formatStatusState'
+                                        }" />
+
+                                </VBox>
+                            </HBox>
+                        </uxap:snappedHeading>
+
+                    </uxap:ObjectPageDynamicHeaderTitle>
+                </uxap:headerTitle>
+
+                <!-- SECTIONS -->
+                <uxap:sections>
+
+                    <!-- Employee DETAILS -->
+                    <uxap:ObjectPageSection id="idObjSecEmp"
+                        titleUppercase="false"
+                        title="{i18n>employeeDetails}">
+
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="idObjSubSecEmp">
+                                <uxap:blocks>
+                                    <VBox id="idObjSubSecEmpVbox1" >
+                                        <core:Fragment
+                                            fragmentName="com.nhpc.zhrcomadmrpts1.fragments.sections.EmployeeDetails"
+                                            type="XML" />
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+
+                    </uxap:ObjectPageSection>
+                    <!-- BASIC DETAILS -->
+                    <uxap:ObjectPageSection id="idObjSecBasic"
+                        titleUppercase="false"
+                        title="{i18n>basicDetails}">
+
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="idObjSubSecBasic">
+                                <uxap:blocks>
+                                    <VBox id="idObjSecBasicVbox" >
+                                        <core:Fragment
+                                            fragmentName="com.nhpc.zhrcomadmrpts1.fragments.sections.BasicDetails"
+                                            type="XML" />
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+
+                    </uxap:ObjectPageSection>
+
+                    <!-- COMPLIANCE DETAILS -->
+                    <uxap:ObjectPageSection id="idObjSecCompDtl"
+                        titleUppercase="false"
+                        title="{i18n>complainanceDetails}">
+
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="idObjSubSecCompDtl">
+                                <uxap:blocks>
+                                    <VBox id="idObjSecCompDtlVbox">
+                                        <core:Fragment
+                                            fragmentName="com.nhpc.zhrcomadmrpts1.fragments.sections.ComplianceDetails"
+                                            type="XML" />
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+
+                    </uxap:ObjectPageSection>
+
+                    <!-- History With Remarks Section -->
+                    <uxap:ObjectPageSection id="idObjSecHist"
+                        titleUppercase="false"
+                        title="{i18n>HistoryWithRemarks}">
+
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="idObjSubSecHist"  visible="{= ${viewModel>/Header/Status} !== 'W'
+                                    &amp;&amp; ${viewModel>/Header/Status} !== 'S' }"
+                                >
+                                <uxap:blocks>
+                                    <VBox id="idObjSecHistVBox">
+                                        <core:Fragment
+                                            fragmentName="com.nhpc.zhrcomadmrpts1.fragments.sections.Remarks"
+                                            type="XML" />
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+
+                    </uxap:ObjectPageSection>
+
+                </uxap:sections>
+
+            </uxap:ObjectPageLayout>
+        </content>
+
+    </Page>
+
+</mvc:View>

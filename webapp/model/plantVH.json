@@ -1,0 +1,6 @@
+{
+  "cols": [
+    { "label": "Plant", "template": "Key" },
+    { "label": "Name", "template": "Text" }
+  ]
+}

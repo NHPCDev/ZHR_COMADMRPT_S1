@@ -1,0 +1,102 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Table
+        id="idComplianceDetailsTables"
+        items="{
+            path:'viewModel>/complianceDetails',
+            sorter:{
+                path:'Counter',
+                descending:false
+            }
+        }"
+        growing="true"
+        updateFinished="onManageCompTableUpdateFinish">
+
+        <headerToolbar>
+            <OverflowToolbar id="idOvToolbarCompDtl">
+                <content>
+                    <Title
+                        id="idCompTableTitles"
+                        text="{i18n>ManageCompTableTitle}"
+                        level="H2" />
+                </content>
+            </OverflowToolbar>
+        </headerToolbar>
+
+        <columns>
+
+            <Column id="idCompDetailsCol1" width="6rem">
+                <Text id="idCompDetailTxt1" text="{i18n>sno}" />
+            </Column>
+
+            <Column id="idCompDetailsCol2" width="45%">
+                <Text id="idCompDetailTxt2" text="{i18n>nameofact}" />
+            </Column>
+
+            <Column id="idCompDetailsCol3" width="20%">
+                <Text id="idCompDetailTxt3" text="{i18n>complianceStatus}" />
+            </Column>
+
+            <Column id="idCompDetailsCol4" width="29%">
+                <Text id="idCompDetailTxt4" text="{i18n>remarks}" />
+            </Column>
+
+        </columns>
+
+        <items>
+
+            <ColumnListItem id="idColLstItmCompDtl">
+
+                <cells>
+
+                    <Text id="idCellCompDetail01"
+                        text="{
+                            path:'viewModel>Counter',
+                            formatter:'.formatter.formatAmount'
+                        }" />
+
+                    <Text  id="idCellCompDetail02"
+                        text="{viewModel>NameOfAct}" />
+
+                    <ComboBox id="idCellCompDetail03"
+                        selectedKey="{viewModel>ComplianceStatus}"
+                        selectionChange=".onComplianceStatusChange"
+                        editable="{viewModel>/editable}"
+                        valueState="{viewModel>ComplianceState}"
+                        valueStateText="{viewModel>ComplianceStateText}" 
+                        change="onComboBoxChange" >
+
+                        <core:Item id="idCompDtlItm01"
+                            key="Y"
+                            text="Compliance" />
+
+                        <core:Item id="idCompDtlItm02"
+                            key="N"
+                            text="Non-Compliance" />
+
+                        <core:Item id="idCompDtlItm03"
+                            key="NA"
+                            text="N.A." />
+
+                    </ComboBox>
+
+                    <Input id="idCellCompDetail04"
+                        value="{viewModel>Remarks}"
+                        required="{viewModel>RemarksRequired}"
+                        placeholder="Enter Remarks"
+                        editable="{= ${viewModel>/editable} &amp;&amp; ${viewModel>RemarksEditable} }"
+                        valueState="{viewModel>RemarksState}"
+                        valueStateText="{viewModel>RemarksStateText}" 
+                        liveChange="onRemarksLiveChange"  />
+
+                </cells>
+
+            </ColumnListItem>
+
+        </items>
+
+    </Table>
+
+</core:FragmentDefinition>

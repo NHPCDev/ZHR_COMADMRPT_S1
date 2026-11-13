@@ -1,0 +1,63 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <VBox id="idVboxBasicDtl" class="sapUiSmallMargin">
+
+        <f:SimpleForm
+            id="idBasicDetailForm"
+            editable="true"
+            layout="ColumnLayout"
+            columnsXL="2"
+            columnsL="2"
+            columnsM="2"
+            singleContainerFullSize="true">
+
+            <f:content>
+
+                <core:Title id="idFrgTitle" text="" />
+
+                <Label id="idFrgBasicCompLbl" text="{i18n>companyIdLabel}" />
+                <Input id="idFrgBasicCompInpt"
+                    value="{viewModel>/Header/CompanyId}"
+                    editable="false" />
+
+                <Label id="idFrgBasicDivLbl" text="{i18n>divisionLabel}" />
+                <Input id="idFrgBasicDivInpt"
+                    value="{viewModel>/Header/DivisionDesc}"
+                    editable="false" />
+
+                <Label id="idFrgBasicYrLbl" text="{i18n>financialYear}" />
+                <Input id="idFrgBasicYrInpt"
+                    value="{viewModel>/Header/Fyear}"
+                    editable="false" />
+
+                <Label id="idFrgBasicCPrdLbl" text="{i18n>period}" />
+                <Input id="idFrgBasicPrdInpt"
+                    value="{viewModel>/Header/Period}"
+                    editable="false" />
+
+                <Label id="idFrgBasicDtFrLbl" text="{i18n>dateFromLabel}" />
+                <Input id="idFrgBasicDtFrInpt"
+                    value="{
+                        path:'viewModel>/Header/DateFrom',
+                        formatter:'.formatter.formatDate'
+                    }"
+                    editable="false" />
+
+                <Label  id="idFrgBasicDtToLbl" text="{i18n>dateToLabel}" />
+                <Input id="idFrgBasicDtToInpt"
+                    value="{
+                        path:'viewModel>/Header/DateTo',
+                        formatter:'.formatter.formatDate'
+                    }"
+                    editable="false" />
+
+            </f:content>
+
+        </f:SimpleForm>
+
+    </VBox>
+
+</core:FragmentDefinition>

@@ -1,0 +1,42 @@
+/* Enter your custom styles here */
+.statusBoldText {
+    font-weight: bold;
+}
+.centerFlow {
+    display: flex;
+    justify-content: center;
+}
+.noClickButton {
+    pointer-events: none;
+}
+.noClickButton .sapMBtnInner {
+    height: 1.5rem;
+    line-height: 1.5rem;
+    padding: 0 0.25rem;
+}
+
+.noClickButton .sapMBtnIcon {
+    font-size: 0.75rem;
+}
+
+
+.sapMHBox.boxSuccess {
+    background-color: #2e7d32 !important;
+    border-radius: 6px !important;
+}
+
+.sapMHBox.boxError {
+    background-color: #d32f2f !important;
+    border-radius: 6px !important;
+}
+
+.sapMHBox.boxNone {
+    background-color: #d1d5db !important;
+    border-radius: 6px !important;
+}
+.sapSuiteUiCommonsMicroProcessFlowItemNone {
+    background-color: #8080805e !important;   
+}
+.customIconSize {
+    font-size: 1.3rem !important;
+}

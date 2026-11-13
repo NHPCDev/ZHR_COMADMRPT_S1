@@ -1,0 +1,37 @@
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<VBox id="idVboxEmpDtl" >
+		<f:SimpleForm id="idEmployeeDetailsSimpleForm" editable="true" layout="ResponsiveGridLayout"
+			columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="true" binding="{viewModel>/EmployeeDetails}">
+			<f:content>
+				<core:Title id="idempDetailsTitle1" text=""/>
+
+				<Label id="idLblEmpDetails1" text="{i18n>EmployeeNameLabel}" />
+				<Input id="idInptEmpDetails1" value="{viewModel>Ename}" editable="false" />
+
+				<Label id="idLblEmpDetails2" text="{i18n>EmployeeIdLabel}" />
+				<!-- <Input value="{path:'viewModel>/PMSNonERPDetail/EMP_ID',formatter:'.formatter.formatPreccedingZero'}" editable="false" /> -->
+				<Input id="idInptEmpDetails2" value="{viewModel>Pernr}" editable="false" />
+
+				<Label id="idLblEmpDetails3" text="{i18n>EmployeeDesignationLabel}" />
+				<Input id="idInptEmpDetails3" value="{viewModel>PositionText}" editable="false" />
+
+
+				<core:Title id="idEmpDetailsT2" text=""/>
+
+				<Label id="idLblEmpDetails4" text="{i18n>EmployeeDepartmentLabel}" />
+				<Input id="idInptEmpDetails4" value="{viewModel>Department}" editable="false" />
+
+                <Label id="idLblEmpDetails5" text="{i18n>EmployeeLocationLabel}" />
+				<Input id="idInptEmpDetails5" value="{viewModel>Location}" editable="false" />
+
+				<Label id="idLblEmpDetails6" text="{i18n>EmployeeCategoryLabel}" />
+				<Input id="idInptEmpDetails6" value="{viewModel>Category}" editable="false" />
+
+				
+
+			</f:content>
+		</f:SimpleForm>
+	</VBox>
+</core:FragmentDefinition>

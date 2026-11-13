@@ -1,0 +1,303 @@
+<mvc:View
+    controllerName="com.nhpc.zhrcomadmrpts1.controller.Dashboard"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:mc="sap.suite.ui.commons"
+>
+    <f:DynamicPage
+        id="idCompAdmRpt"
+        headerExpanded="true"
+    >
+        <f:header>
+            <f:DynamicPageHeader id="idCompAdmRptDynamicHeader">
+                <f:content>
+                    <fb:FilterBar
+                        id="idCompAdmRptFilterbar"
+                        persistencyKey="myPersKey"
+                        useToolbar="false"
+                        search=".onDashboardFilterSearch"
+                        filterChange=".onFilterChange"
+                        afterVariantLoad=".onAfterVariantLoad"
+                        showClearOnFB="false"
+                        clear="onFilterClear"
+                    >
+                        <fb:filterGroupItems>
+                            <!-- Year Filter -->
+                            <fb:FilterGroupItem
+                                id="idYearFilter"
+                                name="year"
+                                label="{i18n>yearFilterLabel}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+                                        id="idFinancialYearFilter"
+                                        value="{viewModel>/filterData/Year}"
+                                        displayFormat="yyyy"
+                                        valueFormat="yyyy"
+                                        change="onDateChange"
+                                        maxDate="{viewModel>/maxDate}"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- Quarter Filter -->
+                            <fb:FilterGroupItem
+                                id="idQuarterFilter"
+                                name="Quarter"
+                                label="{i18n>quarterFilterLabel}"
+                                groupName="Group2"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <ComboBox
+                                        id="idYearFilterCmb"
+                                        selectedKey="{viewModel>/filterData/Quarter}"
+                                        items="{/PeriodVHSet}"
+                                        change="onComboBoxChange"
+                                    >
+                                        <core:Item
+                                            id="idYearFilterCmbItm"
+                                            key="{Period}"
+                                            text="{Description}"
+                                        />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- Location -->
+
+                            <fb:FilterGroupItem
+                                id="idLocationFilter"
+                                name="location"
+                                label="{i18n>locationFilterLabel}"
+                                groupName="Group3"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <ComboBox
+                                        id="idLocationFilterCmb"
+                                        width="100%"
+                                        selectedKey="{viewModel>/filterData/Location}"
+                                        change="onComboBoxChange"
+                                        selectionChange="onTypeChange"
+                                    >
+                                        <core:ListItem
+                                            id="idLocationFilterCmbItm1"
+                                            key="Corporate"
+                                            text="Corporate"
+                                        />
+                                        <core:ListItem
+                                            id="idLocationFilterCmbItm2"
+                                            key="Project"
+                                            text="Project"
+                                        />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                id="idDivFilter"
+                                name="Division"
+                                label="{i18n>divisionFilterLabel}"
+                                groupName="Group4"
+                                visibleInFilterBar="{= ${viewModel>/filterData/Location} === 'Corporate'}"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="idDivisionFilterInput"
+                                        value="{viewModel>/filterData/Division}"
+                                        showValueHelp="true"
+                                        app:valuehelp="Division"
+                                        valueHelpRequest="onValueHelpRequest"
+                                        change="onValueHelpChange"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <!-- plant -->
+                            <fb:FilterGroupItem
+                                id="idPlantFilter"
+                                name="Plant"
+                                label="{i18n>plantFilterLabel}"
+                                groupName="Group4"
+                                visibleInFilterBar="{= ${viewModel>/filterData/Location} === 'Project'}"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="idPlantFilterInput"
+                                        value="{viewModel>/filterData/Plant}"
+                                        showValueHelp="true"
+                                        app:valuehelp="Plant"
+                                        valueHelpRequest="onValueHelpRequest"
+                                        change="onValueHelpChange"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <VBox id="idCompAdmRptDashboardVbox">
+                <Table
+                    id="idCompAdmRptDashboardTable"
+                    mode="None"
+                    sticky="ColumnHeaders,HeaderToolbar"
+                    items="{/DashboardSet}"
+                    alternateRowColors="true"
+                    growing="true"
+                    growingThreshold="20"
+                    updateFinished="onManageTaskTableUpdateFinish"
+                >
+                    <headerToolbar>
+                        <OverflowToolbar id="idOverFlTlb">
+                            <Title
+                                id="idDashboardTitle"
+                                text="{i18n>dashboardTitle}"
+                            />
+                            <ToolbarSpacer id="idTlbSpcr" />
+
+                            <Button
+                                id="idBtnExport"
+                                type="Reject"
+                                text="{i18n>DownloadReport}"
+                                icon="sap-icon://excel-attachment"
+                                press="onExport"
+                            />
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column
+                            id="idDivColumnHdr"
+                            width="35%"
+                        >
+                            <Text
+                                id="idDivColumnHdrLabel"
+                                text="{i18n>divisionHeader}"
+                            />
+                        </Column>
+                        <Column id="idYearColumnHdr">
+                            <Text
+                                id="idYrColumnHdrLabel"
+                                text="{i18n>yearColumnLabel}"
+                            />
+                        </Column>
+                        <Column id="idQtrColumnHdr">
+                            <Text
+                                id="idQtrColumnHdrLabel"
+                                text="{i18n>quarterColumnLabel}"
+                            />
+                        </Column>
+
+                        <Column
+                            id="idCompColumnHdr"
+                            hAlign="Center"
+                            width="15%"
+                        >
+                            <Text
+                                id="idCompColumnHdrLabel"
+                                text="{i18n>complianceHeader}"
+                            />
+                        </Column>
+
+                        <Column id="idAccColumnHdr">
+                            <Text
+                                id="idAccColumnHdrLabel"
+                                text="{i18n>acceptHeader}"
+                            />
+                        </Column>
+
+                        <Column id="idRvwColumnHdr">
+                            <Text
+                                id="idRvwColumnHdrLabel"
+                                text="{i18n>reviewHeader}"
+                            />
+                        </Column>
+
+                        <Column id="idRejColumnHdr">
+                            <Text
+                                id="idRejColumnHdrLabel"
+                                text="{i18n>rejectHeader}"
+                            />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            id="idColmLstItem"
+                            type="Navigation"
+                            press="handleOnItemPress"
+                        >
+                            <cells>
+                                <!-- Division -->
+                                <ObjectIdentifier
+                                    id="idObjtext"
+                                    title="{Text}"
+                                />
+                                <Text
+                                    id="idTxtYear"
+                                    text="{Fyear}"
+                                />
+
+                                <Text
+                                    id="idTxtPrd"
+                                    text="{Period}"
+                                />
+
+                                <core:Icon id="idIconComp" class="customIconSize"
+                                    src="{= ${Compliance} === 'YES' ? 'sap-icon://checklist-item-2' : ${Compliance} === 'NO' ? 'sap-icon://status-inactive' : 'sap-icon://circle-task' }"
+                                    color="{= ${Compliance} === 'YES' ? 'green' : ${Compliance} === 'NO' ? 'red' : 'gray' }"
+                                    size="1rem"
+                                />
+
+                                <!-- Accept -->
+                                <mc:MicroProcessFlow id="idMcPfAccept">
+                                    <mc:content>
+                                        <mc:MicroProcessFlowItem
+                                            id="idMcPfItmAccept"
+                                            state="{path:'Accept', formatter:'.formatter.formatYNState'}"
+                                            showSeparator="false"
+                                        />
+                                    </mc:content>
+                                </mc:MicroProcessFlow>
+
+                                <!-- Review -->
+                                <mc:MicroProcessFlow id="idMcPfRvw">
+                                    <mc:content>
+                                        <mc:MicroProcessFlowItem
+                                            id="idMcPfItmRvw"
+                                            state="{path:'Review', formatter:'.formatter.formatYNState'}"
+                                            showSeparator="false"
+                                        />
+                                    </mc:content>
+                                </mc:MicroProcessFlow>
+
+                                <!--Reject -->
+                                <mc:MicroProcessFlow id="idMcPfReject">
+                                    <mc:content>
+                                        <mc:MicroProcessFlowItem
+                                            id="idMcPfItmRjt"
+                                            state="{path:'Reject', formatter:'.formatter.formatYNState'}"
+                                            showSeparator="false"
+                                        />
+                                    </mc:content>
+                                </mc:MicroProcessFlow>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

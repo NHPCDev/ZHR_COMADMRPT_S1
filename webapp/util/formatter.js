@@ -110,6 +110,7 @@ sap.ui.define([
                     return "Recommended";
 
                 case "A":
+                case "P":
                     return "Approved";
 
                 case "Z":
@@ -119,6 +120,7 @@ sap.ui.define([
                     return "Rejected";
 
                 case "T":
+                case "V":
                     return "Returned";
 
                 case "W":

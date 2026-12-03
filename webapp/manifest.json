@@ -117,6 +117,11 @@
           "target": [
             "TargetDetail"
           ]
+        }, 
+        {
+          "name": "RouteErrorPage",
+          "pattern": "ErrorPage",
+          "target": "TargetErrorPage"
         }
       ],
       "targets": {
@@ -130,6 +135,10 @@
           "clearControlAggregation": false,
           "id": "Detail",
           "name": "Detail"
+        },
+        "TargetErrorPage": {
+          "id": "ErrorPage",
+          "name": "ErrorPage"
         }
       }
     },

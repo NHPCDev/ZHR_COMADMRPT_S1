@@ -77,6 +77,20 @@ sap.ui.define([
                 var oResourceBundle = this.getResourceBundle(),
                     iCount = oEvent.getParameter("total");
                 var sTitle = oResourceBundle.getText("dashboardTitle") + " (" + iCount + ")";
+                //Start of Change: 30.11.2026: DEL_T_VIMANE : Checkboxes for Dashboard table
+                var oTable = oEvent.getSource();
+                var aItems = oTable.getItems();
+                aItems.forEach(function (oItem) {
+                    var oContext = oItem.getBindingContext();
+                    var sReportId = oContext.getProperty("ReportId");
+
+                    var oCheckbox = oItem.getMultiSelectControl();
+
+                    if (oCheckbox) {
+                        oCheckbox.setEnabled(sReportId === "");
+                    }
+                });
+                //End of Change: 30.11.2026: DEL_T_VIMANE : Checkboxes for Dashboard table
                 this.byId("idDashboardTitle").setText(sTitle);
             },
 
@@ -92,9 +106,18 @@ sap.ui.define([
 
             },
             _getTableFilters: function () {
+                //Start of Change: 03.12.2026: DEL_T_VIMANE : Mandatory Year filter
                 var oViewModel = this.getModel("viewModel"),
                     oFilterData = oViewModel.getProperty("/filterData"),
+                    oResourceBundle = this.getResourceBundle(),
                     aSearchFilter = [];
+                if(!oFilterData.Year){
+                    oViewModel.setProperty("/valueState/Year", ValueState.Error);
+                    oViewModel.setProperty("/valueStateText/Year", oResourceBundle.getText("manadatoryYearFilter"));
+                    messenger.error(oResourceBundle.getText("pleaseEnterYear"));
+                    return;
+                }
+                //End of Change: 03.12.2026: DEL_T_VIMANE : Mandatory Year filter
 
                 // Financial Year
                 if (oFilterData.Year) {
@@ -201,9 +224,15 @@ sap.ui.define([
                 var aExportData = aContexts.map(function (oContext) {
 
                     var oItem = oContext.getObject();
-
+                    //Start of Change: 03.12.2026: DEL_T_VIMANE : Added Location ID in header
                     return {
-                        Division: oItem.Text,
+                        Location: oItem.LocationId,
+                        LocationDesc: oItem.LocationDesc,
+                        DivisionId: oItem.DivisionId,
+                        DivisionDesc: oItem.DivisionDesc,
+                        Year: oItem.Fyear,
+                        Period: oItem.Period,
+                        //End of Change: 03.12.2026: DEL_T_VIMANE : Added Location ID in header
                         Compliance: oItem.Compliance,
                         Accept: oItem.Accept,
                         Review: oItem.Review,
@@ -233,10 +262,32 @@ sap.ui.define([
                 var oResourceBundle = this.getResourceBundle();
 
                 return [
+                //Start of Change: 03.12.2026: DEL_T_VIMANE : Added Fields in Export report
                     {
-                        label: oResourceBundle.getText("excelDivisionHeader"),
+                        label: oResourceBundle.getText("excelLocationIdHeader"),
+                        property: "Location"
+                    },
+                    {
+                        label: oResourceBundle.getText("excelLocationHeader"),
+                        property: "LocationDesc"
+                    },
+                    {
+                        label: oResourceBundle.getText("excelDivisionIdHeader"),
                         property: "Division"
                     },
+                    {
+                        label: oResourceBundle.getText("excelDivisionHeader"),
+                        property: "DivisionDesc"
+                    },
+                    {
+                        label: oResourceBundle.getText("excelYear"),
+                        property: "Fyear"
+                    },
+                    {
+                        label: oResourceBundle.getText("excelPeriod"),
+                        property: "Period"
+                    },
+                    //End of Change: 03.12.2026: DEL_T_VIMANE : Added Fields in Export report
                     {
                         label: oResourceBundle.getText("excelComplianceHeader"),
                         property: "Compliance"
@@ -316,8 +367,18 @@ sap.ui.define([
                 this._currSource = oSource;
 
                 var sValueHelpName = oSource.data("valuehelp");
+                //Start of Change: 03.12.2026: DEL_T_VIMANE : Fetch Divison or based on Location selection
+                this.sValueHelpName = sValueHelpName;
+                var sType = this.getModel("viewModel").getProperty("/filterData/Location");
 
                 var oValueHelp = this.fnGetValueHelpDetails(sValueHelpName);
+                let aFilters = [];
+                if (sType && (sValueHelpName === "Division" || sValueHelpName === "Plant")) {
+                    aFilters = [
+                        new Filter("Type", FilterOperator.EQ, sType)
+                    ];
+                }
+                //End of Change: 03.12.2026: DEL_T_VIMANE : Fetch Divison or based on Location selection
 
                 var aCols = oValueHelp.model.getData().cols;
 
@@ -333,7 +394,7 @@ sap.ui.define([
 
                     this.getView().addDependent(this._oValueHelpDialog);
 
-                    this._configureEmployeeVH(this._oValueHelpDialog);
+                    // this._configureEmployeeVH(this._oValueHelpDialog);
 
                     var oFilterBar = this._oValueHelpDialog.getFilterBar();
 
@@ -358,7 +419,8 @@ sap.ui.define([
                                     dataReceived: function () {
                                         this._oValueHelpDialog.update();
                                     }.bind(this)
-                                }
+                                },
+                                filters: aFilters
                             });
 
                             aCols.forEach(function (oCol) {
@@ -394,6 +456,8 @@ sap.ui.define([
                                 }
                             });
 
+                            oTable.getBinding("items").filter(aFilters);
+
                             aCols.forEach(function (oCol) {
 
                                 oTable.addColumn(
@@ -413,7 +477,8 @@ sap.ui.define([
                     this._oValueHelpDialog.open();
 
                 }.bind(this));
-            }, erBarSearch: function () {
+            }, 
+            onFilterBarSearch: function () {
 
                 var sValueHelpName = this._oValueHelpDialog.sValueHelpName;
 
@@ -511,7 +576,7 @@ sap.ui.define([
 
                 var oViewModel = this.getModel("viewModel");
 
-                switch (this._oValueHelpDialog.sValueHelpName) {
+                switch (this.sValueHelpName) {
 
                     case "Division":
                         oViewModel.setProperty("/filterData/Division", oObject.Key);
@@ -588,7 +653,142 @@ sap.ui.define([
                 });
 
             },
+            //Start of Change: 30.11.2026: DEL_T_VIMANE : Send SMS and Emails
+            onSendSmsEmailPress: function () {
 
+                var oTable = this.byId("idCompAdmRptDashboardTable");
+                var aSelectedItems = oTable.getSelectedItems();
+                var oResourceBundle = this.getResourceBundle();
+
+                if (aSelectedItems.length === 0) {
+                    messenger.error(
+                        oResourceBundle.getText("selectAtleastOneRecord")
+                    );
+                    return;
+                }
+
+                BusyIndicator.show();
+
+                var oModel = this.getModel();
+
+                var oPayload = {
+                    ReportId: "",
+                    DivisionId: "",
+                    LocationId: "",
+                    Header_SendEmail: []
+                };
+
+                aSelectedItems.forEach(function (oItem) {
+
+                    var oData = oItem.getBindingContext().getObject();
+
+                    oPayload.Header_SendEmail.push({
+                        Rep_Id: oData.Rep_Id,
+                        Division_Id: oData.Division,
+                        Location: oData.Location,
+                        Quarter: oData.Period,
+                        Year: oData.Fyear
+                    });
+
+                });
+
+                oModel.create("/HeaderSet", oPayload, {
+
+                    success: function (oData) {
+
+                        BusyIndicator.hide();
+
+                        var sMessage = "";
+
+                        if (oData.Header_SendEmail &&
+                            oData.Header_SendEmail.results &&
+                            oData.Header_SendEmail.results.length > 0) {
+
+                            oData.Header_SendEmail.results.forEach(function (oEmailResult) {
+
+                                sMessage +=
+                                    oEmailResult.Division_Id + " / " +
+                                    oEmailResult.Location + " : " +
+                                    oEmailResult.Message + "\n";
+
+                            });
+
+                        } else {
+
+                            sMessage = this.getResourceBundle()
+                                .getText("emailSentSuccessfully");
+                        }
+
+                        messenger.success(sMessage);
+
+                        oTable.removeSelections(true);
+
+                    }.bind(this),
+
+                    error: function (oError) {
+
+                        BusyIndicator.hide();
+
+                        if (oError.statusCode === "500") {
+
+                            var xmlDoc = new DOMParser().parseFromString(
+                                oError.responseText,
+                                "application/xml"
+                            );
+
+                            messenger.error(
+                                xmlDoc.getElementsByTagName("message")[0].textContent
+                            );
+
+                        } else {
+
+                            messenger.error(
+                                JSON.parse(oError.responseText)
+                                    .error.message.value
+                            );
+                        }
+
+                    }.bind(this)
+
+                });
+
+            },
+
+            onTableSelectionChange: function (oEvent) {
+
+                if (oEvent.getParameter("selectAll")) {
+
+                    var oTable = oEvent.getSource();
+
+                    oTable.getItems().forEach(function (oItem) {
+
+                        var oData = oItem.getBindingContext().getObject();
+
+                        // If ReportId exists, deselect it
+                        if (oData.ReportId) {
+                            oItem.setSelected(false);
+                        }
+                    });
+                }
+            },
+            //End of Change: 30.11.2026: DEL_T_VIMANE : Send SMS and Emails
+            //Start of Change: 03.12.2026: DEL_T_VIMANE : Mandatory Year filter
+            onDateChange: function (oEvent) {
+                var oResourceBundle = this.getResourceBundle(),
+                    oSrc = oEvent.getSource(),
+                    bValidDate = oEvent.getParameter("valid");
+
+                if (bValidDate) {
+                    oSrc.setValueState("None");
+                    oSrc.setValueStateText(null);
+                } else {
+                    oSrc.setValue(null);
+                    oSrc.setValueState("Error");
+                    oSrc.setValueStateText(oResourceBundle.getText("invalidDateErrorMsg"));
+                    messenger.error(oResourceBundle.getText("invalidDateErrorMsg"));
+                }
+            },
+            //End of Change: 03.12.2026: DEL_T_VIMANE : Mandatory Year filter
 
         });
 });

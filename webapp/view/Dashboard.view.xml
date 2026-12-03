@@ -30,22 +30,27 @@
                         <fb:filterGroupItems>
                             <!-- Year Filter -->
                             <fb:FilterGroupItem
+                                mandatory="true"
                                 id="idYearFilter"
                                 name="year"
                                 label="{i18n>yearFilterLabel}"
                                 groupName="Group1"
                                 visibleInFilterBar="true"
                             >
+                            <!--Start of Change: 02.12.2026: DEL_T_VIMANE : Mandatory Year filter-->
                                 <fb:control>
                                     <DatePicker
                                         id="idFinancialYearFilter"
                                         value="{viewModel>/filterData/Year}"
+                                        valueState="{viewModel>/valueState/Year}"
+                                        valueStateText="{viewModel>/valueStateText/Year}"
                                         displayFormat="yyyy"
                                         valueFormat="yyyy"
                                         change="onDateChange"
                                         maxDate="{viewModel>/maxDate}"
                                     />
                                 </fb:control>
+                            <!--End of Change: 03.12.2026: DEL_T_VIMANE : Mandatory Year filter-->
                             </fb:FilterGroupItem>
 
                             <!-- Quarter Filter -->
@@ -151,7 +156,8 @@
             <VBox id="idCompAdmRptDashboardVbox">
                 <Table
                     id="idCompAdmRptDashboardTable"
-                    mode="None"
+                    mode="MultiSelect"
+                    selectionChange="onTableSelectionChange"
                     sticky="ColumnHeaders,HeaderToolbar"
                     items="{/DashboardSet}"
                     alternateRowColors="true"
@@ -166,7 +172,15 @@
                                 text="{i18n>dashboardTitle}"
                             />
                             <ToolbarSpacer id="idTlbSpcr" />
-
+                            <!--Start of Change: 24.11.2026: DEL_T_VIMANE : Split Division, Plant in separate columns-->
+                            <Button
+                                id="idBtnSendSmsEmail"
+                                type="Emphasized"
+                                text="{i18n>SendSmsEmail}"
+                                icon="sap-icon://paper-plane"
+                                press="onSendSmsEmailPress"
+                            />
+                            <!--End of Change: 24.11.2026: DEL_T_VIMANE : Split Division, Plant in separate columns-->
                             <Button
                                 id="idBtnExport"
                                 type="Reject"
@@ -178,15 +192,26 @@
                     </headerToolbar>
 
                     <columns>
+                        <!--Start of Change: 24.11.2026: DEL_T_VIMANE : Split Division, Plant in separate columns-->
                         <Column
                             id="idDivColumnHdr"
-                            width="35%"
+                            width="17%"
                         >
                             <Text
                                 id="idDivColumnHdrLabel"
                                 text="{i18n>divisionHeader}"
                             />
                         </Column>
+                        <Column
+                            id="idPlantColumnHdr"
+                            width="17%"
+                        >
+                            <Text
+                                id="idPlantColumnHdrLabel"
+                                text="{i18n>plantHeader}"
+                            />
+                        </Column>
+                        <!--End of Change: 24.11.2026: DEL_T_VIMANE : Split Division, Plant in separate columns-->
                         <Column id="idYearColumnHdr">
                             <Text
                                 id="idYrColumnHdrLabel"
@@ -241,10 +266,18 @@
                         >
                             <cells>
                                 <!-- Division -->
+                                <!--Start of Change: 24.11.2026: DEL_T_VIMANE : Split Division, Plant in separate columns-->
                                 <ObjectIdentifier
                                     id="idObjtext"
-                                    title="{Text}"
+                                    title="{Division}"
+                                    text="{DivisionDesc}"
                                 />
+                                <ObjectIdentifier
+                                    id="idPlanttext"
+                                    title="{Location}"
+                                    text="{LocationDesc}"
+                                />
+                                <!--End of Change: 26.11.2026: DEL_T_VIMANE : Split Division, Plant in separate columns-->
                                 <Text
                                     id="idTxtYear"
                                     text="{Fyear}"

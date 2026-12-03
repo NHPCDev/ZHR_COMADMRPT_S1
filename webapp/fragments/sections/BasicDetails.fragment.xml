@@ -18,7 +18,7 @@
 
                 <core:Title id="idFrgTitle" text="" />
 
-                <Label id="idFrgBasicCompLbl" text="{i18n>companyIdLabel}" />
+                <!-- <Label id="idFrgBasicCompLbl" text="{i18n>companyIdLabel}" />
                 <Input id="idFrgBasicCompInpt"
                     value="{viewModel>/Header/CompanyId}"
                     editable="false" />
@@ -26,7 +26,7 @@
                 <Label id="idFrgBasicDivLbl" text="{i18n>divisionLabel}" />
                 <Input id="idFrgBasicDivInpt"
                     value="{viewModel>/Header/DivisionDesc}"
-                    editable="false" />
+                    editable="false" /> -->
 
                 <Label id="idFrgBasicYrLbl" text="{i18n>financialYear}" />
                 <Input id="idFrgBasicYrInpt"

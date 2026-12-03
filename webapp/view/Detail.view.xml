@@ -40,8 +40,7 @@
                                     <ObjectStatus id="idObjStatusExp"
                                         title="{i18n>HeaderStatusText}"
                                         text="{
-                                            path:'viewModel>/Header/Status',
-                                            formatter:'.formatter.formatStatusText'
+                                            path:'viewModel>/Header/StatusDesc'
                                         }"
                                         class="sapMObjectStatusMedium statusBoldText"
                                         state="{
@@ -175,6 +174,39 @@
             </uxap:ObjectPageLayout>
         </content>
 
+        <!--Start of Change: 25.11.2026: DEL_T_VIMANE : Add a Review button-->
+        <!-- FOOTER -->
+        <footer>
+            <OverflowToolbar id="idOvrTlbarFtr" >
+                <ToolbarSpacer id="idTlbarSpcrFtr" />
+
+                <Button
+                    id="idAcceptBtn"
+                    text="{i18n>acceptBtnTxt}"
+                    icon="sap-icon://accept"
+                    type="Accept"
+                    press="onActionBtnPress"
+                    visible="{= ${viewModel>/Header/Status} === 'Z' }"
+                />
+                <Button
+                    id="idReviewBtn"
+                    text="{i18n>reviewBtnTxt}"
+                    icon="sap-icon://appear-offline"
+                    type="Critical"
+                    press="onActionBtnPress"
+                    visible="{= ${viewModel>/Header/Status} === 'Z' }"
+                />
+                <Button
+                    id="idRejectBtn"
+                    text="{i18n>rejectBtnTxt}"
+                    icon="sap-icon://decline"
+                    type="Reject"
+                    press="onActionBtnPress"
+                    visible="{= ${viewModel>/Header/Status} === 'Z' }"
+                />
+            </OverflowToolbar>
+        </footer>
+        <!--End of Change: 01.12.2026: DEL_T_VIMANE : Add a Review button-->
     </Page>
 
 </mvc:View>

@@ -62,7 +62,15 @@ sap.ui.define([
              * @public
              */
             clearModel: function (sModelName, sProperty) { },
-
+            //Start of Change: 02.12.2026: DEL_T_VIMANE : Nav Back function after user action
+            /**
+             * Navigates back to one step if history is available otherwise takes you to app homepage
+             * @public
+             */
+            onNavBack: function () {
+                window.history.go(-1);
+            },
+            //End of Change: 02.12.2026: DEL_T_VIMANE : Nav Back function after user action
             /**
              * Getter for the resource bundle.
              * @public

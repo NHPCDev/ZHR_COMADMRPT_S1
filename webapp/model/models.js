@@ -25,6 +25,12 @@ sap.ui.define([
                         "Division": "",
                         "Plant": "",
                     },
+                    "valueState": {
+                        "Year": "None"
+                    },
+                    "valueStateText": {
+                        "Year": ""
+                    },
                     "divisionPlaceholder":"",
                     "filterFieldVisible": false,
                     "plantDivisionValues": [],

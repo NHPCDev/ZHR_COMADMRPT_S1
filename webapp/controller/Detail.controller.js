@@ -285,9 +285,9 @@ sap.ui.define([
                     BusyIndicator.hide();
 
                     var sActionText = this._getActionText(this.sAction);
-
+                    var oNotifyPayload = {};
                     // Send notification only for Submit
-                    if (this.sAction === "N" || this.sAction === "A" || this.sAction === "Z") {
+                    if (this.sAction === "N" || this.sAction === "A" ) {
 
                         var aApproverMail = oData.ApproverMail ? oData.ApproverMail.split(",") : [];
                         console.log("Approver Emails:", aApproverMail);
@@ -296,12 +296,15 @@ sap.ui.define([
                         this.NotificationID = sNotificationId;
                         this.ApproverID = aApproverMail;
                         this.RequesterName = sap.ushell.Container.getUser().getFullName();
-                        // var oNotifyPayload = this.createNotificationPayload(this.NotificationID, this.ApproverID, this.sRequestNumber, this.RequesterName)
+                        // oNotifyPayload = this.createNotificationPayload(this.NotificationID, this.ApproverID, this.sRequestNumber, this.RequesterName)
                         // this.sendNotification(oNotifyPayload);
 
+                    }
+                    //Start of Change: 08.12.2026: DEL_T_VIMANE : Don't send notification for Authorize
+                    if(sNotificationId){
                         this.dismissNotification(sNotificationId, oNotifyPayload);
                     }
-
+                    //Start of Change: 08.12.2026: DEL_T_VIMANE : Don't send notification for Authorize
                     messenger.success(
                         oResourceBundle.getText("complianceReportMsg") + ' ' + sActionText + ' ' + oResourceBundle.getText("complianceReportMsgSucss") + ' ' + sReportId,
                         function () {

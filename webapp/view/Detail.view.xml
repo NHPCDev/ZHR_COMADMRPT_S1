@@ -73,8 +73,7 @@
                                     <ObjectStatus id="idStatusSnpHdng"
                                         title="{i18n>HeaderStatusText}"
                                         text="{
-                                            path:'viewModel>/Header/Status',
-                                            formatter:'.formatter.formatStatusText'
+                                            path:'viewModel>/Header/StatusDesc'
                                         }"
                                         class="sapMObjectStatusMedium statusBoldText"
                                         state="{

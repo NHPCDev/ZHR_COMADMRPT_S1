@@ -24,12 +24,15 @@ sap.ui.define([
                         "Location": "",
                         "Division": "",
                         "Plant": "",
+                        "FinancialYear": ""
                     },
                     "valueState": {
-                        "Year": "None"
+                        "Year": "None",
+                        "Quarter": "None"
                     },
                     "valueStateText": {
-                        "Year": ""
+                        "Year": "",
+                        "Quarter": ""
                     },
                     "divisionPlaceholder":"",
                     "filterFieldVisible": false,

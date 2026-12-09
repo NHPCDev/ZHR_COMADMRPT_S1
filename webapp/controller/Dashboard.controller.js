@@ -97,6 +97,12 @@ sap.ui.define([
             onDashboardFilterSearch: function () {
                 var oTable = this.byId("idCompAdmRptDashboardTable"),
                     oFilterData = this._getTableFilters();
+                
+                //Start of Change: 08.12.2026: DEL_T_VIMANE : Mandatory Filters
+                if(!oFilterData){
+                    return;
+                }
+                //End of Change: 08.12.2026: DEL_T_VIMANE : Mandatory Filters
 
                 if (oFilterData.aFilters[0].aFilters.length) {
                     oTable.getBinding("items").filter(oFilterData.aFilters);
@@ -106,18 +112,28 @@ sap.ui.define([
 
             },
             _getTableFilters: function () {
-                //Start of Change: 03.12.2026: DEL_T_VIMANE : Mandatory Year filter
+                //Start of Change: 08.12.2026: DEL_T_VIMANE : Mandatory Filters
                 var oViewModel = this.getModel("viewModel"),
-                    oFilterData = oViewModel.getProperty("/filterData"),
                     oResourceBundle = this.getResourceBundle(),
+                    oFilterData = oViewModel.getProperty("/filterData"),
+                    filterFlag = true,
                     aSearchFilter = [];
+
                 if(!oFilterData.Year){
                     oViewModel.setProperty("/valueState/Year", ValueState.Error);
-                    oViewModel.setProperty("/valueStateText/Year", oResourceBundle.getText("manadatoryYearFilter"));
-                    messenger.error(oResourceBundle.getText("pleaseEnterYear"));
+                    oViewModel.setProperty("/valueStateText/Year", oResourceBundle.getText("mandtYear"));
+                    filterFlag = false;
+                }
+                if(!oFilterData.Quarter){
+                    oViewModel.setProperty("/valueState/Quarter", ValueState.Error);
+                    oViewModel.setProperty("/valueStateText/Quarter", oResourceBundle.getText("mandtQuarter"));
+                    filterFlag = false;
+                }
+                if(!filterFlag){
+                    messenger.error(oResourceBundle.getText("mandatoryFilters"));
                     return;
                 }
-                //End of Change: 03.12.2026: DEL_T_VIMANE : Mandatory Year filter
+                //End of Change: 08.12.2026: DEL_T_VIMANE : Mandatory Filters
 
                 // Financial Year
                 if (oFilterData.Year) {
@@ -217,29 +233,29 @@ sap.ui.define([
             //     });
             // },
             onExport: function () {
-
+                var oModel = this.getView().getModel();
                 var oTable = this.byId("idCompAdmRptDashboardTable");
-                var aContexts = oTable.getBinding("items").getContexts();
+                var oRowBinding = oTable.getBinding("items");
 
-                var aExportData = aContexts.map(function (oContext) {
+                // var aExportData = aContexts.map(function (oContext) {
 
-                    var oItem = oContext.getObject();
-                    //Start of Change: 03.12.2026: DEL_T_VIMANE : Added Location ID in header
-                    return {
-                        Location: oItem.LocationId,
-                        LocationDesc: oItem.LocationDesc,
-                        DivisionId: oItem.DivisionId,
-                        DivisionDesc: oItem.DivisionDesc,
-                        Year: oItem.Fyear,
-                        Period: oItem.Period,
-                        //End of Change: 03.12.2026: DEL_T_VIMANE : Added Location ID in header
-                        Compliance: oItem.Compliance,
-                        Accept: oItem.Accept,
-                        Review: oItem.Review,
-                        Reject: oItem.Reject,
-                    };
+                //     var oItem = oContext.getObject();
+                //     //Start of Change: 03.12.2026: DEL_T_VIMANE : Added Location ID in header
+                //     return {
+                //         Location: oItem.LocationId,
+                //         LocationDesc: oItem.LocationDesc,
+                //         DivisionId: oItem.DivisionId,
+                //         DivisionDesc: oItem.DivisionDesc,
+                //         Year: oItem.Fyear,
+                //         Period: oItem.Period,
+                //         //End of Change: 03.12.2026: DEL_T_VIMANE : Added Location ID in header
+                //         Compliance: oItem.Compliance,
+                //         Accept: oItem.Accept,
+                //         Review: oItem.Review,
+                //         Reject: oItem.Reject,
+                //     };
 
-                }.bind(this));
+                // }.bind(this));
 
                 var sFileName = this.getResourceBundle().getText("excelTitle") + ".xlsx";
 
@@ -247,7 +263,7 @@ sap.ui.define([
                     workbook: {
                         columns: this.createColumnConfig()
                     },
-                    dataSource: aExportData,
+                    dataSource: oRowBinding,
                     fileName: sFileName
                 };
 
@@ -685,7 +701,9 @@ sap.ui.define([
                     oPayload.Header_SendEmail.push({
                         Rep_Id: oData.Rep_Id,
                         Division_Id: oData.Division,
+                        Division_Desc: oData.DivisionDesc,
                         Location: oData.Location,
+                        Location_Desc: oData.LocationDesc,
                         Quarter: oData.Period,
                         Year: oData.Fyear
                     });
@@ -703,14 +721,17 @@ sap.ui.define([
                         if (oData.Header_SendEmail &&
                             oData.Header_SendEmail.results &&
                             oData.Header_SendEmail.results.length > 0) {
-
+                            var errFlag = false;
                             oData.Header_SendEmail.results.forEach(function (oEmailResult) {
 
                                 sMessage +=
-                                    oEmailResult.Division_Id + " / " +
-                                    oEmailResult.Location + " : " +
-                                    oEmailResult.Message + "\n";
-
+                                    oEmailResult.Message + " to " +
+                                    oEmailResult.Location_Desc + " / " +
+                                    oEmailResult.Division_Desc +
+                                    "\n";
+                                if(oEmailResult.Message_Code === "E"){
+                                    errFlag = true;
+                                }
                             });
 
                         } else {
@@ -718,8 +739,11 @@ sap.ui.define([
                             sMessage = this.getResourceBundle()
                                 .getText("emailSentSuccessfully");
                         }
-
-                        messenger.success(sMessage);
+                        if(errFlag){
+                            messenger.error(sMessage);
+                        } else{
+                            messenger.success(sMessage);
+                        }
 
                         oTable.removeSelections(true);
 
@@ -789,6 +813,26 @@ sap.ui.define([
                 }
             },
             //End of Change: 03.12.2026: DEL_T_VIMANE : Mandatory Year filter
+            //Start of Change: 08.12.2026: DEL_T_VIMANE : Show Financial Year based on Year selection
+            onYearDateChange: function(oEvent){
+                this.onDateChange(oEvent);
+                var oViewModel = this.getView().getModel("viewModel");
+                var oDate = oEvent.getSource().getDateValue();
+
+                if (!oDate) {
+                    oViewModel.setProperty("/filterData/FinancialYear", "");
+                    return;
+                }
+
+                var iYear = oDate.getFullYear();
+                var sFinancialYear = iYear + "-" + (iYear + 1);
+
+                oViewModel.setProperty(
+                    "/filterData/FinancialYear",
+                    sFinancialYear
+                );
+            }
+            //End of Change: 08.12.2026: DEL_T_VIMANE : Show Financial Year based on Year selection
 
         });
 });

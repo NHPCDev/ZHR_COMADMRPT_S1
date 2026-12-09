@@ -31,26 +31,49 @@
                             <!-- Year Filter -->
                             <fb:FilterGroupItem
                                 mandatory="true"
-                                id="idYearFilter"
+                                id="idYearFilterItem"
                                 name="year"
                                 label="{i18n>yearFilterLabel}"
                                 groupName="Group1"
                                 visibleInFilterBar="true"
                             >
                             <!--Start of Change: 02.12.2026: DEL_T_VIMANE : Mandatory Year filter-->
+                            <!--Start of Change: 08.12.2026: DEL_T_VIMANE : Mandatory Year and Quarter filters-->
                                 <fb:control>
                                     <DatePicker
-                                        id="idFinancialYearFilter"
+                                        id="idYearFilter"
                                         value="{viewModel>/filterData/Year}"
                                         valueState="{viewModel>/valueState/Year}"
                                         valueStateText="{viewModel>/valueStateText/Year}"
                                         displayFormat="yyyy"
                                         valueFormat="yyyy"
-                                        change="onDateChange"
+                                        change="onYearDateChange"
                                         maxDate="{viewModel>/maxDate}"
                                     />
                                 </fb:control>
                             <!--End of Change: 03.12.2026: DEL_T_VIMANE : Mandatory Year filter-->
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="idFilGrpItm4"
+                                name="FinancialYear"
+                                label="{i18n>fYear}"
+                                groupName="Group5"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <!-- <ComboBox
+                                        selectedKey="{viewModel>/filterData/Year}"
+                                        items="{/YearVHSet}"
+                                        change="onComboBoxChange"
+                                    >
+                                        <core:Item
+                                            key="{Year}"
+                                            text="{Year}"
+                                        />
+                                       
+            
+                                    </ComboBox> -->
+                                    <Input id="idFinancialYearFilter" value="{viewModel>/filterData/FinancialYear}" editable="false" />
+                                </fb:control>
                             </fb:FilterGroupItem>
 
                             <!-- Quarter Filter -->
@@ -60,6 +83,7 @@
                                 label="{i18n>quarterFilterLabel}"
                                 groupName="Group2"
                                 visibleInFilterBar="true"
+                                mandatory="true"
                             >
                                 <fb:control>
                                     <ComboBox
@@ -67,7 +91,9 @@
                                         selectedKey="{viewModel>/filterData/Quarter}"
                                         items="{/PeriodVHSet}"
                                         change="onComboBoxChange"
+                                        valueState="{viewModel>/valueState/Quarter}" valueStateText="{viewModel>/valueStateText/Quarter}"
                                     >
+                                    <!--End of Change: 08.12.2026: DEL_T_VIMANE : Mandatory Year and Quarter filters-->
                                         <core:Item
                                             id="idYearFilterCmbItm"
                                             key="{Period}"

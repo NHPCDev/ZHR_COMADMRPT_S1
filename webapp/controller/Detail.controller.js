@@ -66,6 +66,13 @@ sap.ui.define([
 
                     oViewModel.setProperty("/Header", oHeader);
 
+                    //Start of Change: 23.12.2026: DEL_T_VIMANE : Show note
+                    if(oHeader.Note){
+                        oViewModel.setProperty("/noteText", oHeader.Note);
+                        oViewModel.setProperty("/showNote", true);
+                    }
+                    //End of Change: 23.12.2026: DEL_T_VIMANE : Show note
+
                     // Employee Details
                     var aEmployees = oHeader.Header_Employee?.results || [];
 
@@ -138,6 +145,9 @@ sap.ui.define([
                             NameOfAct: item.Description || '',
                             ComplianceStatus: item.Compliance || "",
                             Remarks: item.Remarks || "",
+                            //Start of Change: 22.12.2026: DEL_T_VIMANE : Hide input for header fields
+                            HeaderFlag: item.HeaderFlag,
+                            //End of Change: 22.12.2026: DEL_T_VIMANE : Hide input for header fields
                             RemarksRequired: false,
                             RemarksEditable:
                                 item.Compliance !== "NA",

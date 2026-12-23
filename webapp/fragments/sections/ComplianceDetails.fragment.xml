@@ -1,7 +1,14 @@
 <core:FragmentDefinition
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
-
+    <MessageStrip
+        id="idMsgStripNote"
+        text="{viewModel>/noteText}"
+        showIcon="true"
+        showCloseButton="false"
+        visible="{viewModel>/showNote}"
+        class="sapUiMediumMarginBottom">
+    </MessageStrip>
     <Table
         id="idComplianceDetailsTables"
         items="{
@@ -53,8 +60,7 @@
 
                     <Text id="idCellCompDetail01"
                         text="{
-                            path:'viewModel>Counter',
-                            formatter:'.formatter.formatAmount'
+                            path:'viewModel>ApplLawNo'
                         }" />
 
                     <Text  id="idCellCompDetail02"
@@ -64,6 +70,7 @@
                         selectedKey="{viewModel>ComplianceStatus}"
                         selectionChange=".onComplianceStatusChange"
                         editable="{viewModel>/editable}"
+                        visible="{= ${viewModel>HeaderFlag} !== 'Y' }"
                         valueState="{viewModel>ComplianceState}"
                         valueStateText="{viewModel>ComplianceStateText}" 
                         change="onComboBoxChange" >
@@ -87,6 +94,7 @@
                         required="{viewModel>RemarksRequired}"
                         placeholder="Enter Remarks"
                         editable="{= ${viewModel>/editable} &amp;&amp; ${viewModel>RemarksEditable} }"
+                        visible="{= ${viewModel>HeaderFlag} !== 'Y' }"
                         valueState="{viewModel>RemarksState}"
                         valueStateText="{viewModel>RemarksStateText}" 
                         liveChange="onRemarksLiveChange"  />

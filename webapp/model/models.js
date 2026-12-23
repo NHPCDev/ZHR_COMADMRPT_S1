@@ -26,6 +26,8 @@ sap.ui.define([
                         "Plant": "",
                         "FinancialYear": ""
                     },
+                    "noteText": "",
+                    "showNote": false,
                     "valueState": {
                         "Year": "None",
                         "Quarter": "None"

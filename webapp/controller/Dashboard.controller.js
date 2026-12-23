@@ -65,7 +65,9 @@ sap.ui.define([
                 this.getModel().refresh();
                 this.oPlantModel = new JSONModel(sap.ui.require.toUrl("com/nhpc/zhrcomadmrpts1/model") + "/plantVH.json");
                 this.oDivisionModel = new JSONModel(sap.ui.require.toUrl("com/nhpc/zhrcomadmrpts1/model") + "/divisionVH.json");
-
+                //Start of Change: 22.12.2026: DEL_T_VIMANE : Add default filters
+                this._setDefaultYearAndFilter();
+                //End of Change: 22.12.2026: DEL_T_VIMANE : Add default filters
             },
 
             onAfterRendering: function () {
@@ -723,13 +725,25 @@ sap.ui.define([
                             oData.Header_SendEmail.results.length > 0) {
                             var errFlag = false;
                             oData.Header_SendEmail.results.forEach(function (oEmailResult) {
-
+                                //Start of Change: 22.12.2026: DEL_T_VIMANE : Changes Send Email success / error msg
+                                // sMessage +=
+                                //     oEmailResult.Message + " for " +
+                                //     oEmailResult.Location_Desc + " / " +
+                                //     oEmailResult.Division_Desc +
+                                //     "\n";
+                                // if(oEmailResult.Message_Code === "E"){
+                                //     errFlag = true;
+                                // }
+                                var sText = "";
                                 sMessage +=
-                                    oEmailResult.Message + " to " +
-                                    oEmailResult.Location_Desc + " / " +
-                                    oEmailResult.Division_Desc +
+                                    oEmailResult.Message + " for " +
+                                    oEmailResult.Location_Desc +
+                                    (oEmailResult.Division_Desc?.trim()
+                                        ? " / " + oEmailResult.Division_Desc
+                                        : "") +
                                     "\n";
-                                if(oEmailResult.Message_Code === "E"){
+
+                                if (oEmailResult.Message_Code === "E") {
                                     errFlag = true;
                                 }
                             });
@@ -831,8 +845,55 @@ sap.ui.define([
                     "/filterData/FinancialYear",
                     sFinancialYear
                 );
-            }
+            },
             //End of Change: 08.12.2026: DEL_T_VIMANE : Show Financial Year based on Year selection
+            //Start of Change: 22.12.2026: DEL_T_VIMANE : Display current year records by default UAT Observation
+            _setDefaultYearAndFilter: function () {
+                var oViewModel = this.getModel("viewModel"),
+                    oTable = this.byId("idCompAdmRptDashboardTable"),
+                    oCurrentDate = new Date(),
+                    iCurrentYear = oCurrentDate.getFullYear(),
+                    iCurrentMonth = oCurrentDate.getMonth() + 1,
+                    iFinancialYear = iCurrentMonth >= 4 ? iCurrentYear : iCurrentYear - 1,
+                    sFinancialYear = iFinancialYear + "-" + (iFinancialYear + 1),
+                    sQuarter = "";
 
+                // Calculate Current Financial Quarter
+                if (iCurrentMonth >= 4 && iCurrentMonth <= 6) {
+                    sQuarter = "Q1";
+                } else if (iCurrentMonth >= 7 && iCurrentMonth <= 9) {
+                    sQuarter = "Q2";
+                } else if (iCurrentMonth >= 10 && iCurrentMonth <= 12) {
+                    sQuarter = "Q3";
+                } else {
+                    sQuarter = "Q4";
+                }
+
+                // Set Current Financial Year
+                oViewModel.setProperty("/filterData/Year", String(iFinancialYear));
+
+                // Set Financial Year
+                oViewModel.setProperty("/filterData/FinancialYear", sFinancialYear);
+
+                // Set Current Quarter
+                oViewModel.setProperty("/filterData/Quarter", sQuarter);
+
+                // Get Filters
+                var oFilterData = this._getTableFilters();
+
+                // Apply Filters to Table
+                if (oFilterData && oFilterData.aFilters) {
+                    var oBinding = oTable.getBinding("items");
+
+                    if (oBinding) {
+                        if (oFilterData.aFilters[0].aFilters.length) {
+                            oBinding.filter(oFilterData.aFilters);
+                        } else {
+                            oBinding.filter([]);
+                        }
+                    }
+                }
+            },
+            //End of Change: 22.12.2026: DEL_T_VIMANE : Display current year records by default UAT Observation
         });
 });
